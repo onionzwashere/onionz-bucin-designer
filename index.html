@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onionz Custom | AI Bucin & Couple Tees Designer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-blur"></div>
+    <div class="app-container">
+        <!-- Sidebar Menu -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon"><i class='bx bxs-t-shirt'></i></span>
+                <div class="logo-text">
+                    <h1>ONIONZ</h1>
+                    <p>AI Studio</p>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <a href="#" class="nav-item active"><i class='bx bxs-dashboard'></i> Designer Studio</a>
+                <a href="#" class="nav-item"><i class='bx bxs-heart'></i> Bucin/Couple Kits</a>
+                <a href="#" class="nav-item"><i class='bx bxs-hot'></i> Shopee Bestsellers</a>
+                <a href="#" class="nav-item"><i class='bx bx-history'></i> History</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Powered by AI Engine</p>
+                <div class="version-badge">v2.0 Beta</div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <header class="workspace-header">
+                <h2>New Couple/Bucin Design</h2>
+                <button class="action-btn secondary"><i class='bx bx-import'></i> Import Project</button>
+            </header>
+
+            <div class="editor-grid">
+                <!-- Configuration Panel -->
+                <section class="config-panel panel glass">
+                    <div class="panel-header">
+                        <h3><i class='bx bxs-magic-wand'></i> Design Parameters</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="designStyle">Aesthetic Trend (Shopee/Pinterest)</label>
+                        <select id="designStyle" class="custom-select">
+                            <option value="bootleg">Bootleg Vintage 90s (Your Picture / Martina)</option>
+                            <option value="kiss_letter">Typography Bucin (Kiss Letter S/M/L)</option>
+                            <option value="polaroid_grid">Aesthetic Photo Grid (Only You / I love you...)</option>
+                            <option value="pilih_lokal">Streetwear Core (Pilih Lokal Edition)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>T-Shirt Base Color</label>
+                        <div class="color-picker" id="colorPicker">
+                            <div class="color-swatch active" data-color="White" style="background: #ffffff; border: 2px solid #333;"></div>
+                            <div class="color-swatch" data-color="Black" style="background: #111111;"></div>
+                            <div class="color-swatch" data-color="Washed Grey" style="background: #5A5A5A;"></div>
+                            <div class="color-swatch" data-color="Navy Blue" style="background: #1B263B;"></div>
+                            <div class="color-swatch" data-color="Pastel Pink" style="background: #FFD1DC;"></div>
+                        </div>
+                        <input type="hidden" id="selectedColor" value="White">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customText">Custom Text / Quotes</label>
+                        <input type="text" id="customText" placeholder="e.g. I LOVE MY HOT GIRLFRIEND...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Partner Photo(s) <span class="badge">Required for Bootleg/Grid</span></label>
+                        <div class="upload-zone" id="uploadZone">
+                            <i class='bx bx-cloud-upload'></i>
+                            <p>Drag & drop photos or <span>Browse</span></p>
+                            <p class="sub-text">Supports JPG, PNG (Max 5MB)</p>
+                        </div>
+                    </div>
+
+                    <button class="action-btn primary full-width" id="generateBtn">
+                        <i class='bx bxs-bolt'></i> Generate AI Design Protocol
+                    </button>
+                </section>
+
+                <!-- Preview / Output Panel -->
+                <section class="preview-panel panel glass">
+                    <div class="panel-header">
+                        <h3><i class='bx bx-code-alt'></i> AI Processing Output</h3>
+                        <div class="status-indicator">
+                            <span class="dot"></span> Ready
+                        </div>
+                    </div>
+                    
+                    <div class="mockup-display" id="mockupDisplay">
+                        <i class='bx bx-image-alt empty-icon'></i>
+                        <p>Configure parameters and generate the AI design prompt to see results.</p>
+                    </div>
+
+                    <div class="prompt-box hidden" id="promptBox">
+                        <div class="prompt-header">
+                            <h4>Internal Engine Prompt (Prompt for DALL-E/Midjourney)</h4>
+                            <button class="copy-btn" id="copyBtn"><i class='bx bx-copy'></i> Copy</button>
+                        </div>
+                        <div class="prompt-content" id="promptContent">
+                            <!-- Prompt will be inserted here -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
